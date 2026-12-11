@@ -4,7 +4,7 @@
 
 `baton-temporalcloud` is a connector for [Temporal Cloud](https://temporal.io/cloud) built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Temporal Cloud API to sync data about namespace permissions, account roles, and users.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -20,13 +20,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_API_KEY=temporal_cloud_api_key public.ecr.aws/conductorone/baton-temporalcloud:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-temporalcloud/cmd/baton-temporalcloud@main
 
 BATON_API_KEY=temporal_cloud_api_key baton-temporalcloud
