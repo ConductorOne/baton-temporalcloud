@@ -10,11 +10,14 @@ import (
 	"github.com/conductorone/baton-sdk/pkg/annotations"
 	"github.com/conductorone/baton-sdk/pkg/pagination"
 	"github.com/conductorone/baton-sdk/pkg/types/entitlement"
+	"github.com/conductorone/baton-sdk/pkg/types/grant"
 	rs "github.com/conductorone/baton-sdk/pkg/types/resource"
 	"github.com/grpc-ecosystem/go-grpc-middleware/logging/zap/ctxzap"
 	cloudservicev1 "go.temporal.io/cloud-sdk/api/cloudservice/v1"
 	identityv1 "go.temporal.io/cloud-sdk/api/identity/v1"
 	"go.uber.org/zap"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 const (
@@ -25,6 +28,12 @@ var namespaceAccessLevels = []identityv1.NamespaceAccess_Permission{
 	identityv1.NamespaceAccess_PERMISSION_ADMIN,
 	identityv1.NamespaceAccess_PERMISSION_WRITE,
 	identityv1.NamespaceAccess_PERMISSION_READ,
+}
+
+var projectRoleByNamespacePermission = map[identityv1.NamespaceAccess_Permission]identityv1.ProjectAccess_ProjectRole{
+	identityv1.NamespaceAccess_PERMISSION_ADMIN: identityv1.ProjectAccess_PROJECT_ROLE_ADMIN,
+	identityv1.NamespaceAccess_PERMISSION_WRITE: identityv1.ProjectAccess_PROJECT_ROLE_WRITE,
+	identityv1.NamespaceAccess_PERMISSION_READ:  identityv1.ProjectAccess_PROJECT_ROLE_READ,
 }
 
 type namespaceBuilder struct {
@@ -102,6 +111,14 @@ func (o *namespaceBuilder) Grants(ctx context.Context, resource *v2.Resource, op
 		})
 	}
 
+	var rv []*v2.Grant
+	if bag.PageToken() == "" {
+		rv, err = o.projectGrants(ctx, resource)
+		if err != nil {
+			return nil, nil, err
+		}
+	}
+
 	req := &cloudservicev1.GetUsersRequest{Namespace: resource.GetDisplayName()}
 	if bag.PageToken() != "" {
 		req.PageToken = bag.PageToken()
@@ -112,7 +129,6 @@ func (o *namespaceBuilder) Grants(ctx context.Context, resource *v2.Resource, op
 		return nil, nil, err
 	}
 
-	var rv []*v2.Grant
 	for _, user := range resp.GetUsers() {
 		permission, hasPerm := user.GetSpec().GetAccess().GetNamespaceAccesses()[resource.GetId().GetResource()]
 		if !hasPerm {
@@ -127,6 +143,39 @@ func (o *namespaceBuilder) Grants(ctx context.Context, resource *v2.Resource, op
 	}
 
 	return paginate(rv, bag, resp.GetNextPageToken())
+}
+
+// projectGrants returns the namespace's grants to its project. They expand to the users who hold the matching project
+// role, since the project roles Admin, Write and Read give the same permission on every namespace in the project.
+func (o *namespaceBuilder) projectGrants(ctx context.Context, namespace *v2.Resource) ([]*v2.Grant, error) {
+	l := ctxzap.Extract(ctx)
+	resp, err := o.client.GetNamespace(ctx, &cloudservicev1.GetNamespaceRequest{Namespace: namespace.GetId().GetResource()})
+	if err != nil {
+		if status.Code(err) == codes.NotFound {
+			l.Debug("baton-temporalcloud: namespace no longer exists, skipping project grants", zap.String("namespace", namespace.GetId().GetResource()))
+			return nil, nil
+		}
+		return nil, fmt.Errorf("baton-temporalcloud: failed to get namespace: %w", err)
+	}
+
+	projectID := resp.GetNamespace().GetProjectId()
+	if projectID == "" {
+		return nil, nil
+	}
+	project := &v2.Resource{Id: &v2.ResourceId{ResourceType: projectResourceType.Id, Resource: projectID}}
+
+	rv := make([]*v2.Grant, 0, len(projectRoleByNamespacePermission))
+	for _, level := range namespaceAccessLevels {
+		rv = append(rv, grant.NewGrant(namespace, namespacePermissionName(level), project.GetId(), grant.WithAnnotation(
+			&v2.GrantExpandable{
+				EntitlementIds:  []string{entitlement.NewEntitlementID(project, projectRoleName(projectRoleByNamespacePermission[level]))},
+				Shallow:         true,
+				ResourceTypeIds: []string{userResourceType.Id},
+			},
+			&v2.GrantImmutable{},
+		)))
+	}
+	return rv, nil
 }
 
 func (o *namespaceBuilder) Grant(ctx context.Context, principal *v2.Resource, e *v2.Entitlement) ([]*v2.Grant, annotations.Annotations, error) {

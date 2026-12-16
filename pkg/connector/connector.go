@@ -29,6 +29,7 @@ func (d *Connector) ResourceSyncers(ctx context.Context) []connectorbuilder.Reso
 	return []connectorbuilder.ResourceSyncerV2{
 		newUserBuilder(d.cloudServiceClient, d.accountCreationSettings),
 		newServiceAccountBuilder(d.cloudServiceClient),
+		newProjectBuilder(d.cloudServiceClient),
 		newNamespaceBuilder(d.cloudServiceClient),
 		newAccountBuilder(d.cloudServiceClient),
 	}
