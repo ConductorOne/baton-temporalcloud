@@ -2,6 +2,8 @@ package connector
 
 import (
 	"context"
+	"maps"
+	"slices"
 	"testing"
 
 	v2 "github.com/conductorone/baton-sdk/pb/c1/connector/v2"
@@ -35,6 +37,7 @@ type fakeCloudService struct {
 	cloudservicev1.CloudServiceClient
 
 	projects   []*projectv1.Project
+	projectErr error
 	namespaces map[string]*namespacev1.Namespace
 	users      []*identityv1.User
 	updates    int
@@ -60,8 +63,15 @@ func (f *fakeCloudService) GetAccount(context.Context, *cloudservicev1.GetAccoun
 }
 
 func (f *fakeCloudService) GetProjects(_ context.Context, in *cloudservicev1.GetProjectsRequest, _ ...grpc.CallOption) (*cloudservicev1.GetProjectsResponse, error) {
+	if f.projectErr != nil {
+		return nil, f.projectErr
+	}
 	items, next := page(f.projects, in.GetPageToken())
 	return &cloudservicev1.GetProjectsResponse{Projects: items, NextPageToken: next}, nil
+}
+
+func (f *fakeCloudService) GetNamespaces(context.Context, *cloudservicev1.GetNamespacesRequest, ...grpc.CallOption) (*cloudservicev1.GetNamespacesResponse, error) {
+	return &cloudservicev1.GetNamespacesResponse{Namespaces: slices.Collect(maps.Values(f.namespaces))}, nil
 }
 
 func (f *fakeCloudService) GetNamespace(_ context.Context, in *cloudservicev1.GetNamespaceRequest, _ ...grpc.CallOption) (*cloudservicev1.GetNamespaceResponse, error) {
@@ -165,6 +175,45 @@ func TestProjectList(t *testing.T) {
 		opts.PageToken.Token = results.NextPageToken
 	}
 	assert.Equal(t, []string{"project-1=Payments", "project-2=project-2"}, names)
+}
+
+func TestProjectListWhenProjectsAreNotEnabled(t *testing.T) {
+	t.Parallel()
+	withoutProject := map[string]*namespacev1.Namespace{testNamespaceID: {Namespace: testNamespaceID}}
+	withProject := map[string]*namespacev1.Namespace{testNamespaceID: {Namespace: testNamespaceID, ProjectId: testProjectID}}
+	tt := []struct {
+		name       string
+		code       codes.Code
+		namespaces map[string]*namespacev1.Namespace
+		wantErr    bool
+	}{
+		{name: "unimplemented, namespaces have no project", code: codes.Unimplemented, namespaces: withoutProject},
+		{name: "permission denied, namespaces have no project", code: codes.PermissionDenied, namespaces: withoutProject},
+		{name: "permission denied, namespaces have a project", code: codes.PermissionDenied, namespaces: withProject, wantErr: true},
+		{name: "no namespaces to tell from", code: codes.PermissionDenied, wantErr: true},
+		{name: "transient error", code: codes.Unavailable, namespaces: withoutProject, wantErr: true},
+	}
+	for _, tc := range tt {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			b := newProjectBuilder(&fakeCloudService{projectErr: status.Error(tc.code, "no projects"), namespaces: tc.namespaces})
+			resources, results, err := b.List(t.Context(), nil, rs.SyncOpAttrs{})
+			assert.Equal(t, tc.wantErr, err != nil)
+			assert.Empty(t, resources)
+			assert.Nil(t, results)
+		})
+	}
+}
+
+func TestNamespaceGrantsWithoutProject(t *testing.T) {
+	t.Parallel()
+	namespace := &namespacev1.Namespace{Namespace: testNamespaceID}
+	ns, err := protoNamespaceToResource(namespace)
+	require.NoError(t, err)
+	b := newNamespaceBuilder(&fakeCloudService{namespaces: map[string]*namespacev1.Namespace{testNamespaceID: namespace}})
+	grants, _, err := b.Grants(t.Context(), ns, rs.SyncOpAttrs{})
+	require.NoError(t, err)
+	assert.Empty(t, grants)
 }
 
 func TestProjectEntitlements(t *testing.T) {

@@ -17,6 +17,7 @@ import (
 	"github.com/grpc-ecosystem/go-grpc-middleware/logging/zap/ctxzap"
 	cloudservicev1 "go.temporal.io/cloud-sdk/api/cloudservice/v1"
 	identityv1 "go.temporal.io/cloud-sdk/api/identity/v1"
+	namespacev1 "go.temporal.io/cloud-sdk/api/namespace/v1"
 	"go.uber.org/zap"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -67,6 +68,10 @@ func (o *projectBuilder) List(ctx context.Context, _ *v2.ResourceId, opts rs.Syn
 
 	resp, err := o.client.GetProjects(ctx, &cloudservicev1.GetProjectsRequest{PageToken: bag.PageToken()})
 	if err != nil {
+		if bag.PageToken() == "" && o.projectsDisabled(ctx, err) {
+			ctxzap.Extract(ctx).Info("baton-temporalcloud: projects are not enabled on this account, skipping them", zap.Error(err))
+			return nil, nil, nil
+		}
 		return nil, nil, fmt.Errorf("baton-temporalcloud: failed to list projects: %w", err)
 	}
 
@@ -80,6 +85,23 @@ func (o *projectBuilder) List(ctx context.Context, _ *v2.ResourceId, opts rs.Syn
 	}
 
 	return paginate(rv, bag, resp.GetNextPageToken())
+}
+
+// projectsDisabled reports whether GetProjects failed because the account does not have the projects feature.
+// The error alone cannot tell that from a missing permission, and an empty result would make ConductorOne delete every
+// project. With the feature on, every namespace belongs to a project, so a namespace without one is the proof.
+func (o *projectBuilder) projectsDisabled(ctx context.Context, err error) bool {
+	switch status.Code(err) {
+	case codes.Unimplemented, codes.PermissionDenied, codes.FailedPrecondition, codes.NotFound, codes.InvalidArgument:
+	default:
+		return false
+	}
+
+	resp, err := o.client.GetNamespaces(ctx, &cloudservicev1.GetNamespacesRequest{})
+	if err != nil || len(resp.GetNamespaces()) == 0 {
+		return false
+	}
+	return !slices.ContainsFunc(resp.GetNamespaces(), func(ns *namespacev1.Namespace) bool { return ns.GetProjectId() != "" })
 }
 
 func (o *projectBuilder) Entitlements(_ context.Context, resource *v2.Resource, _ rs.SyncOpAttrs) ([]*v2.Entitlement, *rs.SyncOpResults, error) {
