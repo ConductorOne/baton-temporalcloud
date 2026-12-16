@@ -19,57 +19,101 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CloudService_GetUsers_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUsers"
-	CloudService_GetUser_FullMethodName                     = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUser"
-	CloudService_CreateUser_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateUser"
-	CloudService_UpdateUser_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateUser"
-	CloudService_DeleteUser_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteUser"
-	CloudService_SetUserNamespaceAccess_FullMethodName      = "/temporal.api.cloud.cloudservice.v1.CloudService/SetUserNamespaceAccess"
-	CloudService_GetAsyncOperation_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAsyncOperation"
-	CloudService_CreateNamespace_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateNamespace"
-	CloudService_GetNamespaces_FullMethodName               = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaces"
-	CloudService_GetNamespace_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespace"
-	CloudService_UpdateNamespace_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNamespace"
-	CloudService_RenameCustomSearchAttribute_FullMethodName = "/temporal.api.cloud.cloudservice.v1.CloudService/RenameCustomSearchAttribute"
-	CloudService_DeleteNamespace_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNamespace"
-	CloudService_FailoverNamespaceRegion_FullMethodName     = "/temporal.api.cloud.cloudservice.v1.CloudService/FailoverNamespaceRegion"
-	CloudService_AddNamespaceRegion_FullMethodName          = "/temporal.api.cloud.cloudservice.v1.CloudService/AddNamespaceRegion"
-	CloudService_DeleteNamespaceRegion_FullMethodName       = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNamespaceRegion"
-	CloudService_GetRegions_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/GetRegions"
-	CloudService_GetRegion_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/GetRegion"
-	CloudService_GetApiKeys_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/GetApiKeys"
-	CloudService_GetApiKey_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/GetApiKey"
-	CloudService_CreateApiKey_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateApiKey"
-	CloudService_UpdateApiKey_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateApiKey"
-	CloudService_DeleteApiKey_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteApiKey"
-	CloudService_GetNexusEndpoints_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNexusEndpoints"
-	CloudService_GetNexusEndpoint_FullMethodName            = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNexusEndpoint"
-	CloudService_CreateNexusEndpoint_FullMethodName         = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateNexusEndpoint"
-	CloudService_UpdateNexusEndpoint_FullMethodName         = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNexusEndpoint"
-	CloudService_DeleteNexusEndpoint_FullMethodName         = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNexusEndpoint"
-	CloudService_GetUserGroups_FullMethodName               = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroups"
-	CloudService_GetUserGroup_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroup"
-	CloudService_CreateUserGroup_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateUserGroup"
-	CloudService_UpdateUserGroup_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateUserGroup"
-	CloudService_DeleteUserGroup_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteUserGroup"
-	CloudService_SetUserGroupNamespaceAccess_FullMethodName = "/temporal.api.cloud.cloudservice.v1.CloudService/SetUserGroupNamespaceAccess"
-	CloudService_AddUserGroupMember_FullMethodName          = "/temporal.api.cloud.cloudservice.v1.CloudService/AddUserGroupMember"
-	CloudService_RemoveUserGroupMember_FullMethodName       = "/temporal.api.cloud.cloudservice.v1.CloudService/RemoveUserGroupMember"
-	CloudService_GetUserGroupMembers_FullMethodName         = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroupMembers"
-	CloudService_CreateServiceAccount_FullMethodName        = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateServiceAccount"
-	CloudService_GetServiceAccount_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/GetServiceAccount"
-	CloudService_GetServiceAccounts_FullMethodName          = "/temporal.api.cloud.cloudservice.v1.CloudService/GetServiceAccounts"
-	CloudService_UpdateServiceAccount_FullMethodName        = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateServiceAccount"
-	CloudService_DeleteServiceAccount_FullMethodName        = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteServiceAccount"
-	CloudService_GetUsage_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUsage"
-	CloudService_GetAccount_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAccount"
-	CloudService_UpdateAccount_FullMethodName               = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateAccount"
-	CloudService_CreateNamespaceExportSink_FullMethodName   = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateNamespaceExportSink"
-	CloudService_GetNamespaceExportSink_FullMethodName      = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaceExportSink"
-	CloudService_GetNamespaceExportSinks_FullMethodName     = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaceExportSinks"
-	CloudService_UpdateNamespaceExportSink_FullMethodName   = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNamespaceExportSink"
-	CloudService_DeleteNamespaceExportSink_FullMethodName   = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNamespaceExportSink"
-	CloudService_ValidateNamespaceExportSink_FullMethodName = "/temporal.api.cloud.cloudservice.v1.CloudService/ValidateNamespaceExportSink"
+	CloudService_GetCurrentIdentity_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/GetCurrentIdentity"
+	CloudService_GetUsers_FullMethodName                              = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUsers"
+	CloudService_GetUser_FullMethodName                               = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUser"
+	CloudService_CreateUser_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateUser"
+	CloudService_UpdateUser_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateUser"
+	CloudService_DeleteUser_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteUser"
+	CloudService_SetUserNamespaceAccess_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/SetUserNamespaceAccess"
+	CloudService_GetAsyncOperation_FullMethodName                     = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAsyncOperation"
+	CloudService_CreateNamespace_FullMethodName                       = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateNamespace"
+	CloudService_GetNamespaces_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaces"
+	CloudService_GetNamespace_FullMethodName                          = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespace"
+	CloudService_UpdateNamespace_FullMethodName                       = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNamespace"
+	CloudService_RenameCustomSearchAttribute_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/RenameCustomSearchAttribute"
+	CloudService_DeleteNamespace_FullMethodName                       = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNamespace"
+	CloudService_FailoverNamespaceRegion_FullMethodName               = "/temporal.api.cloud.cloudservice.v1.CloudService/FailoverNamespaceRegion"
+	CloudService_AddNamespaceRegion_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/AddNamespaceRegion"
+	CloudService_DeleteNamespaceRegion_FullMethodName                 = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNamespaceRegion"
+	CloudService_GetRegions_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/GetRegions"
+	CloudService_GetRegion_FullMethodName                             = "/temporal.api.cloud.cloudservice.v1.CloudService/GetRegion"
+	CloudService_GetApiKeys_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/GetApiKeys"
+	CloudService_GetApiKey_FullMethodName                             = "/temporal.api.cloud.cloudservice.v1.CloudService/GetApiKey"
+	CloudService_CreateApiKey_FullMethodName                          = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateApiKey"
+	CloudService_UpdateApiKey_FullMethodName                          = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateApiKey"
+	CloudService_DeleteApiKey_FullMethodName                          = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteApiKey"
+	CloudService_GetNexusEndpoints_FullMethodName                     = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNexusEndpoints"
+	CloudService_GetNexusEndpoint_FullMethodName                      = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNexusEndpoint"
+	CloudService_CreateNexusEndpoint_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateNexusEndpoint"
+	CloudService_UpdateNexusEndpoint_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNexusEndpoint"
+	CloudService_DeleteNexusEndpoint_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNexusEndpoint"
+	CloudService_MoveNexusEndpointToProject_FullMethodName            = "/temporal.api.cloud.cloudservice.v1.CloudService/MoveNexusEndpointToProject"
+	CloudService_GetUserGroups_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroups"
+	CloudService_GetUserGroup_FullMethodName                          = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroup"
+	CloudService_CreateUserGroup_FullMethodName                       = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateUserGroup"
+	CloudService_UpdateUserGroup_FullMethodName                       = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateUserGroup"
+	CloudService_DeleteUserGroup_FullMethodName                       = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteUserGroup"
+	CloudService_SetUserGroupNamespaceAccess_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/SetUserGroupNamespaceAccess"
+	CloudService_AddUserGroupMember_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/AddUserGroupMember"
+	CloudService_RemoveUserGroupMember_FullMethodName                 = "/temporal.api.cloud.cloudservice.v1.CloudService/RemoveUserGroupMember"
+	CloudService_GetUserGroupMembers_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroupMembers"
+	CloudService_CreateServiceAccount_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateServiceAccount"
+	CloudService_GetServiceAccount_FullMethodName                     = "/temporal.api.cloud.cloudservice.v1.CloudService/GetServiceAccount"
+	CloudService_GetServiceAccounts_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/GetServiceAccounts"
+	CloudService_UpdateServiceAccount_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateServiceAccount"
+	CloudService_SetServiceAccountNamespaceAccess_FullMethodName      = "/temporal.api.cloud.cloudservice.v1.CloudService/SetServiceAccountNamespaceAccess"
+	CloudService_DeleteServiceAccount_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteServiceAccount"
+	CloudService_GetUsage_FullMethodName                              = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUsage"
+	CloudService_GetAccount_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAccount"
+	CloudService_UpdateAccount_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateAccount"
+	CloudService_CreateNamespaceExportSink_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateNamespaceExportSink"
+	CloudService_GetNamespaceExportSink_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaceExportSink"
+	CloudService_GetNamespaceExportSinks_FullMethodName               = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaceExportSinks"
+	CloudService_UpdateNamespaceExportSink_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNamespaceExportSink"
+	CloudService_DeleteNamespaceExportSink_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteNamespaceExportSink"
+	CloudService_ValidateNamespaceExportSink_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/ValidateNamespaceExportSink"
+	CloudService_CreateCallerRateLimit_FullMethodName                 = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateCallerRateLimit"
+	CloudService_GetCallerRateLimit_FullMethodName                    = "/temporal.api.cloud.cloudservice.v1.CloudService/GetCallerRateLimit"
+	CloudService_GetCallerRateLimits_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/GetCallerRateLimits"
+	CloudService_UpdateCallerRateLimit_FullMethodName                 = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateCallerRateLimit"
+	CloudService_DeleteCallerRateLimit_FullMethodName                 = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteCallerRateLimit"
+	CloudService_UpdateNamespaceTags_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateNamespaceTags"
+	CloudService_CreateConnectivityRule_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateConnectivityRule"
+	CloudService_GetConnectivityRule_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/GetConnectivityRule"
+	CloudService_GetConnectivityRules_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/GetConnectivityRules"
+	CloudService_DeleteConnectivityRule_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteConnectivityRule"
+	CloudService_GetAuditLogs_FullMethodName                          = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAuditLogs"
+	CloudService_ValidateAccountAuditLogSink_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/ValidateAccountAuditLogSink"
+	CloudService_CreateAccountAuditLogSink_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateAccountAuditLogSink"
+	CloudService_GetAccountAuditLogSink_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAccountAuditLogSink"
+	CloudService_GetAccountAuditLogSinks_FullMethodName               = "/temporal.api.cloud.cloudservice.v1.CloudService/GetAccountAuditLogSinks"
+	CloudService_UpdateAccountAuditLogSink_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateAccountAuditLogSink"
+	CloudService_DeleteAccountAuditLogSink_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteAccountAuditLogSink"
+	CloudService_GetNamespaceCapacityInfo_FullMethodName              = "/temporal.api.cloud.cloudservice.v1.CloudService/GetNamespaceCapacityInfo"
+	CloudService_CreateBillingReport_FullMethodName                   = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateBillingReport"
+	CloudService_GetBillingReport_FullMethodName                      = "/temporal.api.cloud.cloudservice.v1.CloudService/GetBillingReport"
+	CloudService_GetCustomRoles_FullMethodName                        = "/temporal.api.cloud.cloudservice.v1.CloudService/GetCustomRoles"
+	CloudService_GetCustomRole_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/GetCustomRole"
+	CloudService_CreateCustomRole_FullMethodName                      = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateCustomRole"
+	CloudService_UpdateCustomRole_FullMethodName                      = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateCustomRole"
+	CloudService_DeleteCustomRole_FullMethodName                      = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteCustomRole"
+	CloudService_GetUserNamespaceAssignments_FullMethodName           = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserNamespaceAssignments"
+	CloudService_GetServiceAccountNamespaceAssignments_FullMethodName = "/temporal.api.cloud.cloudservice.v1.CloudService/GetServiceAccountNamespaceAssignments"
+	CloudService_GetUserGroupNamespaceAssignments_FullMethodName      = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroupNamespaceAssignments"
+	CloudService_GetProjects_FullMethodName                           = "/temporal.api.cloud.cloudservice.v1.CloudService/GetProjects"
+	CloudService_GetProject_FullMethodName                            = "/temporal.api.cloud.cloudservice.v1.CloudService/GetProject"
+	CloudService_CreateProject_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/CreateProject"
+	CloudService_UpdateProject_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/UpdateProject"
+	CloudService_MoveNamespaceToProject_FullMethodName                = "/temporal.api.cloud.cloudservice.v1.CloudService/MoveNamespaceToProject"
+	CloudService_DeleteProject_FullMethodName                         = "/temporal.api.cloud.cloudservice.v1.CloudService/DeleteProject"
+	CloudService_SetUserProjectAccess_FullMethodName                  = "/temporal.api.cloud.cloudservice.v1.CloudService/SetUserProjectAccess"
+	CloudService_SetUserGroupProjectAccess_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/SetUserGroupProjectAccess"
+	CloudService_SetServiceAccountProjectAccess_FullMethodName        = "/temporal.api.cloud.cloudservice.v1.CloudService/SetServiceAccountProjectAccess"
+	CloudService_GetUserProjectAssignments_FullMethodName             = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserProjectAssignments"
+	CloudService_GetServiceAccountProjectAssignments_FullMethodName   = "/temporal.api.cloud.cloudservice.v1.CloudService/GetServiceAccountProjectAssignments"
+	CloudService_GetUserGroupProjectAssignments_FullMethodName        = "/temporal.api.cloud.cloudservice.v1.CloudService/GetUserGroupProjectAssignments"
+	CloudService_GetProjectScopedServiceAccounts_FullMethodName       = "/temporal.api.cloud.cloudservice.v1.CloudService/GetProjectScopedServiceAccounts"
 )
 
 // CloudServiceClient is the client API for CloudService service.
@@ -79,6 +123,8 @@ const (
 // WARNING: This service is currently experimental and may change in
 // incompatible ways.
 type CloudServiceClient interface {
+	// Get information about the current authenticated user or service account principal
+	GetCurrentIdentity(ctx context.Context, in *GetCurrentIdentityRequest, opts ...grpc.CallOption) (*GetCurrentIdentityResponse, error)
 	// Gets all known users
 	GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersResponse, error)
 	// Get a user
@@ -107,9 +153,13 @@ type CloudServiceClient interface {
 	DeleteNamespace(ctx context.Context, in *DeleteNamespaceRequest, opts ...grpc.CallOption) (*DeleteNamespaceResponse, error)
 	// Failover a multi-region namespace
 	FailoverNamespaceRegion(ctx context.Context, in *FailoverNamespaceRegionRequest, opts ...grpc.CallOption) (*FailoverNamespaceRegionResponse, error)
+	// Deprecated: Do not use.
 	// Add a new region to a namespace
+	// Deprecated: Use the UpdateNamespace() to add new replica in the namespace spec instead.
 	AddNamespaceRegion(ctx context.Context, in *AddNamespaceRegionRequest, opts ...grpc.CallOption) (*AddNamespaceRegionResponse, error)
+	// Deprecated: Do not use.
 	// Delete a region from a namespace
+	// Deprecated: Use the UpdateNamespace() to delete a replica in the namespace spec instead.
 	DeleteNamespaceRegion(ctx context.Context, in *DeleteNamespaceRegionRequest, opts ...grpc.CallOption) (*DeleteNamespaceRegionResponse, error)
 	// Get all regions
 	GetRegions(ctx context.Context, in *GetRegionsRequest, opts ...grpc.CallOption) (*GetRegionsResponse, error)
@@ -135,6 +185,8 @@ type CloudServiceClient interface {
 	UpdateNexusEndpoint(ctx context.Context, in *UpdateNexusEndpointRequest, opts ...grpc.CallOption) (*UpdateNexusEndpointResponse, error)
 	// Delete a nexus endpoint
 	DeleteNexusEndpoint(ctx context.Context, in *DeleteNexusEndpointRequest, opts ...grpc.CallOption) (*DeleteNexusEndpointResponse, error)
+	// Move a nexus endpoint to a different project within the same account
+	MoveNexusEndpointToProject(ctx context.Context, in *MoveNexusEndpointToProjectRequest, opts ...grpc.CallOption) (*MoveNexusEndpointToProjectResponse, error)
 	// Get all user groups
 	GetUserGroups(ctx context.Context, in *GetUserGroupsRequest, opts ...grpc.CallOption) (*GetUserGroupsResponse, error)
 	// Get a user group
@@ -160,6 +212,8 @@ type CloudServiceClient interface {
 	GetServiceAccounts(ctx context.Context, in *GetServiceAccountsRequest, opts ...grpc.CallOption) (*GetServiceAccountsResponse, error)
 	// Update a service account.
 	UpdateServiceAccount(ctx context.Context, in *UpdateServiceAccountRequest, opts ...grpc.CallOption) (*UpdateServiceAccountResponse, error)
+	// Set a service account's access to a namespace.
+	SetServiceAccountNamespaceAccess(ctx context.Context, in *SetServiceAccountNamespaceAccessRequest, opts ...grpc.CallOption) (*SetServiceAccountNamespaceAccessResponse, error)
 	// Delete a service account.
 	DeleteServiceAccount(ctx context.Context, in *DeleteServiceAccountRequest, opts ...grpc.CallOption) (*DeleteServiceAccountResponse, error)
 	// WARNING: Pre-Release Feature
@@ -182,6 +236,89 @@ type CloudServiceClient interface {
 	// Validates an export sink configuration by delivering an empty test file to the specified sink.
 	// This operation verifies that the sink is correctly configured, accessible, and ready for data export.
 	ValidateNamespaceExportSink(ctx context.Context, in *ValidateNamespaceExportSinkRequest, opts ...grpc.CallOption) (*ValidateNamespaceExportSinkResponse, error)
+	// Create a caller rate limit
+	CreateCallerRateLimit(ctx context.Context, in *CreateCallerRateLimitRequest, opts ...grpc.CallOption) (*CreateCallerRateLimitResponse, error)
+	// Get a caller rate limit
+	GetCallerRateLimit(ctx context.Context, in *GetCallerRateLimitRequest, opts ...grpc.CallOption) (*GetCallerRateLimitResponse, error)
+	// Get caller rate limits
+	GetCallerRateLimits(ctx context.Context, in *GetCallerRateLimitsRequest, opts ...grpc.CallOption) (*GetCallerRateLimitsResponse, error)
+	// Update a caller rate limit
+	UpdateCallerRateLimit(ctx context.Context, in *UpdateCallerRateLimitRequest, opts ...grpc.CallOption) (*UpdateCallerRateLimitResponse, error)
+	// Delete a caller rate limit
+	DeleteCallerRateLimit(ctx context.Context, in *DeleteCallerRateLimitRequest, opts ...grpc.CallOption) (*DeleteCallerRateLimitResponse, error)
+	// Update the tags for a namespace
+	UpdateNamespaceTags(ctx context.Context, in *UpdateNamespaceTagsRequest, opts ...grpc.CallOption) (*UpdateNamespaceTagsResponse, error)
+	// Creates a connectivity rule
+	CreateConnectivityRule(ctx context.Context, in *CreateConnectivityRuleRequest, opts ...grpc.CallOption) (*CreateConnectivityRuleResponse, error)
+	// Gets a connectivity rule by id
+	GetConnectivityRule(ctx context.Context, in *GetConnectivityRuleRequest, opts ...grpc.CallOption) (*GetConnectivityRuleResponse, error)
+	// Lists connectivity rules by account
+	GetConnectivityRules(ctx context.Context, in *GetConnectivityRulesRequest, opts ...grpc.CallOption) (*GetConnectivityRulesResponse, error)
+	// Deletes a connectivity rule by id
+	DeleteConnectivityRule(ctx context.Context, in *DeleteConnectivityRuleRequest, opts ...grpc.CallOption) (*DeleteConnectivityRuleResponse, error)
+	// Get audit logs
+	GetAuditLogs(ctx context.Context, in *GetAuditLogsRequest, opts ...grpc.CallOption) (*GetAuditLogsResponse, error)
+	// Validate customer audit log sink is accessible from Temporal's workflow by delivering an empty file to the specified sink.
+	// The operation verifies that the sink is correctly configured, accessible and ready to receive audit logs.
+	ValidateAccountAuditLogSink(ctx context.Context, in *ValidateAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*ValidateAccountAuditLogSinkResponse, error)
+	// Create an audit log sink
+	CreateAccountAuditLogSink(ctx context.Context, in *CreateAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*CreateAccountAuditLogSinkResponse, error)
+	// Get an audit log sink
+	GetAccountAuditLogSink(ctx context.Context, in *GetAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*GetAccountAuditLogSinkResponse, error)
+	// Get audit log sinks
+	GetAccountAuditLogSinks(ctx context.Context, in *GetAccountAuditLogSinksRequest, opts ...grpc.CallOption) (*GetAccountAuditLogSinksResponse, error)
+	// Update an audit log sink
+	UpdateAccountAuditLogSink(ctx context.Context, in *UpdateAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*UpdateAccountAuditLogSinkResponse, error)
+	// Delete an audit log sink
+	DeleteAccountAuditLogSink(ctx context.Context, in *DeleteAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*DeleteAccountAuditLogSinkResponse, error)
+	// Get namespace capacity information
+	GetNamespaceCapacityInfo(ctx context.Context, in *GetNamespaceCapacityInfoRequest, opts ...grpc.CallOption) (*GetNamespaceCapacityInfoResponse, error)
+	// Create a billing report
+	CreateBillingReport(ctx context.Context, in *CreateBillingReportRequest, opts ...grpc.CallOption) (*CreateBillingReportResponse, error)
+	// Get a billing report
+	GetBillingReport(ctx context.Context, in *GetBillingReportRequest, opts ...grpc.CallOption) (*GetBillingReportResponse, error)
+	// Get custom roles
+	GetCustomRoles(ctx context.Context, in *GetCustomRolesRequest, opts ...grpc.CallOption) (*GetCustomRolesResponse, error)
+	// Get a custom role
+	GetCustomRole(ctx context.Context, in *GetCustomRoleRequest, opts ...grpc.CallOption) (*GetCustomRoleResponse, error)
+	// Create a custom role
+	CreateCustomRole(ctx context.Context, in *CreateCustomRoleRequest, opts ...grpc.CallOption) (*CreateCustomRoleResponse, error)
+	// Update a custom role
+	UpdateCustomRole(ctx context.Context, in *UpdateCustomRoleRequest, opts ...grpc.CallOption) (*UpdateCustomRoleResponse, error)
+	// Delete a custom role
+	DeleteCustomRole(ctx context.Context, in *DeleteCustomRoleRequest, opts ...grpc.CallOption) (*DeleteCustomRoleResponse, error)
+	// Get users with access to a namespace
+	GetUserNamespaceAssignments(ctx context.Context, in *GetUserNamespaceAssignmentsRequest, opts ...grpc.CallOption) (*GetUserNamespaceAssignmentsResponse, error)
+	// Get service accounts with access to a namespace
+	GetServiceAccountNamespaceAssignments(ctx context.Context, in *GetServiceAccountNamespaceAssignmentsRequest, opts ...grpc.CallOption) (*GetServiceAccountNamespaceAssignmentsResponse, error)
+	// Get user groups with access to a namespace
+	GetUserGroupNamespaceAssignments(ctx context.Context, in *GetUserGroupNamespaceAssignmentsRequest, opts ...grpc.CallOption) (*GetUserGroupNamespaceAssignmentsResponse, error)
+	// Get all projects
+	GetProjects(ctx context.Context, in *GetProjectsRequest, opts ...grpc.CallOption) (*GetProjectsResponse, error)
+	// Get a project
+	GetProject(ctx context.Context, in *GetProjectRequest, opts ...grpc.CallOption) (*GetProjectResponse, error)
+	// Create a new project
+	CreateProject(ctx context.Context, in *CreateProjectRequest, opts ...grpc.CallOption) (*CreateProjectResponse, error)
+	// Update a project
+	UpdateProject(ctx context.Context, in *UpdateProjectRequest, opts ...grpc.CallOption) (*UpdateProjectResponse, error)
+	// Move a namespace to a different project within the same account
+	MoveNamespaceToProject(ctx context.Context, in *MoveNamespaceToProjectRequest, opts ...grpc.CallOption) (*MoveNamespaceToProjectResponse, error)
+	// Delete a project
+	DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...grpc.CallOption) (*DeleteProjectResponse, error)
+	// Set a user's access to a project
+	SetUserProjectAccess(ctx context.Context, in *SetUserProjectAccessRequest, opts ...grpc.CallOption) (*SetUserProjectAccessResponse, error)
+	// Set a user group's access to a project
+	SetUserGroupProjectAccess(ctx context.Context, in *SetUserGroupProjectAccessRequest, opts ...grpc.CallOption) (*SetUserGroupProjectAccessResponse, error)
+	// Set a service account's access to a project
+	SetServiceAccountProjectAccess(ctx context.Context, in *SetServiceAccountProjectAccessRequest, opts ...grpc.CallOption) (*SetServiceAccountProjectAccessResponse, error)
+	// Get users with access to a project
+	GetUserProjectAssignments(ctx context.Context, in *GetUserProjectAssignmentsRequest, opts ...grpc.CallOption) (*GetUserProjectAssignmentsResponse, error)
+	// Get service accounts with access to a project
+	GetServiceAccountProjectAssignments(ctx context.Context, in *GetServiceAccountProjectAssignmentsRequest, opts ...grpc.CallOption) (*GetServiceAccountProjectAssignmentsResponse, error)
+	// Get user groups with access to a project
+	GetUserGroupProjectAssignments(ctx context.Context, in *GetUserGroupProjectAssignmentsRequest, opts ...grpc.CallOption) (*GetUserGroupProjectAssignmentsResponse, error)
+	// Get service accounts scoped to a project
+	GetProjectScopedServiceAccounts(ctx context.Context, in *GetProjectScopedServiceAccountsRequest, opts ...grpc.CallOption) (*GetProjectScopedServiceAccountsResponse, error)
 }
 
 type cloudServiceClient struct {
@@ -190,6 +327,16 @@ type cloudServiceClient struct {
 
 func NewCloudServiceClient(cc grpc.ClientConnInterface) CloudServiceClient {
 	return &cloudServiceClient{cc}
+}
+
+func (c *cloudServiceClient) GetCurrentIdentity(ctx context.Context, in *GetCurrentIdentityRequest, opts ...grpc.CallOption) (*GetCurrentIdentityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCurrentIdentityResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetCurrentIdentity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *cloudServiceClient) GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersResponse, error) {
@@ -332,6 +479,7 @@ func (c *cloudServiceClient) FailoverNamespaceRegion(ctx context.Context, in *Fa
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *cloudServiceClient) AddNamespaceRegion(ctx context.Context, in *AddNamespaceRegionRequest, opts ...grpc.CallOption) (*AddNamespaceRegionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AddNamespaceRegionResponse)
@@ -342,6 +490,7 @@ func (c *cloudServiceClient) AddNamespaceRegion(ctx context.Context, in *AddName
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *cloudServiceClient) DeleteNamespaceRegion(ctx context.Context, in *DeleteNamespaceRegionRequest, opts ...grpc.CallOption) (*DeleteNamespaceRegionResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteNamespaceRegionResponse)
@@ -466,6 +615,16 @@ func (c *cloudServiceClient) DeleteNexusEndpoint(ctx context.Context, in *Delete
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteNexusEndpointResponse)
 	err := c.cc.Invoke(ctx, CloudService_DeleteNexusEndpoint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) MoveNexusEndpointToProject(ctx context.Context, in *MoveNexusEndpointToProjectRequest, opts ...grpc.CallOption) (*MoveNexusEndpointToProjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MoveNexusEndpointToProjectResponse)
+	err := c.cc.Invoke(ctx, CloudService_MoveNexusEndpointToProject_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -602,6 +761,16 @@ func (c *cloudServiceClient) UpdateServiceAccount(ctx context.Context, in *Updat
 	return out, nil
 }
 
+func (c *cloudServiceClient) SetServiceAccountNamespaceAccess(ctx context.Context, in *SetServiceAccountNamespaceAccessRequest, opts ...grpc.CallOption) (*SetServiceAccountNamespaceAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetServiceAccountNamespaceAccessResponse)
+	err := c.cc.Invoke(ctx, CloudService_SetServiceAccountNamespaceAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *cloudServiceClient) DeleteServiceAccount(ctx context.Context, in *DeleteServiceAccountRequest, opts ...grpc.CallOption) (*DeleteServiceAccountResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeleteServiceAccountResponse)
@@ -702,6 +871,416 @@ func (c *cloudServiceClient) ValidateNamespaceExportSink(ctx context.Context, in
 	return out, nil
 }
 
+func (c *cloudServiceClient) CreateCallerRateLimit(ctx context.Context, in *CreateCallerRateLimitRequest, opts ...grpc.CallOption) (*CreateCallerRateLimitResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateCallerRateLimitResponse)
+	err := c.cc.Invoke(ctx, CloudService_CreateCallerRateLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetCallerRateLimit(ctx context.Context, in *GetCallerRateLimitRequest, opts ...grpc.CallOption) (*GetCallerRateLimitResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCallerRateLimitResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetCallerRateLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetCallerRateLimits(ctx context.Context, in *GetCallerRateLimitsRequest, opts ...grpc.CallOption) (*GetCallerRateLimitsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCallerRateLimitsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetCallerRateLimits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) UpdateCallerRateLimit(ctx context.Context, in *UpdateCallerRateLimitRequest, opts ...grpc.CallOption) (*UpdateCallerRateLimitResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateCallerRateLimitResponse)
+	err := c.cc.Invoke(ctx, CloudService_UpdateCallerRateLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) DeleteCallerRateLimit(ctx context.Context, in *DeleteCallerRateLimitRequest, opts ...grpc.CallOption) (*DeleteCallerRateLimitResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteCallerRateLimitResponse)
+	err := c.cc.Invoke(ctx, CloudService_DeleteCallerRateLimit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) UpdateNamespaceTags(ctx context.Context, in *UpdateNamespaceTagsRequest, opts ...grpc.CallOption) (*UpdateNamespaceTagsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateNamespaceTagsResponse)
+	err := c.cc.Invoke(ctx, CloudService_UpdateNamespaceTags_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) CreateConnectivityRule(ctx context.Context, in *CreateConnectivityRuleRequest, opts ...grpc.CallOption) (*CreateConnectivityRuleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateConnectivityRuleResponse)
+	err := c.cc.Invoke(ctx, CloudService_CreateConnectivityRule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetConnectivityRule(ctx context.Context, in *GetConnectivityRuleRequest, opts ...grpc.CallOption) (*GetConnectivityRuleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetConnectivityRuleResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetConnectivityRule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetConnectivityRules(ctx context.Context, in *GetConnectivityRulesRequest, opts ...grpc.CallOption) (*GetConnectivityRulesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetConnectivityRulesResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetConnectivityRules_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) DeleteConnectivityRule(ctx context.Context, in *DeleteConnectivityRuleRequest, opts ...grpc.CallOption) (*DeleteConnectivityRuleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteConnectivityRuleResponse)
+	err := c.cc.Invoke(ctx, CloudService_DeleteConnectivityRule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetAuditLogs(ctx context.Context, in *GetAuditLogsRequest, opts ...grpc.CallOption) (*GetAuditLogsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAuditLogsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetAuditLogs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) ValidateAccountAuditLogSink(ctx context.Context, in *ValidateAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*ValidateAccountAuditLogSinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ValidateAccountAuditLogSinkResponse)
+	err := c.cc.Invoke(ctx, CloudService_ValidateAccountAuditLogSink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) CreateAccountAuditLogSink(ctx context.Context, in *CreateAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*CreateAccountAuditLogSinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateAccountAuditLogSinkResponse)
+	err := c.cc.Invoke(ctx, CloudService_CreateAccountAuditLogSink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetAccountAuditLogSink(ctx context.Context, in *GetAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*GetAccountAuditLogSinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAccountAuditLogSinkResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetAccountAuditLogSink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetAccountAuditLogSinks(ctx context.Context, in *GetAccountAuditLogSinksRequest, opts ...grpc.CallOption) (*GetAccountAuditLogSinksResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAccountAuditLogSinksResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetAccountAuditLogSinks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) UpdateAccountAuditLogSink(ctx context.Context, in *UpdateAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*UpdateAccountAuditLogSinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateAccountAuditLogSinkResponse)
+	err := c.cc.Invoke(ctx, CloudService_UpdateAccountAuditLogSink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) DeleteAccountAuditLogSink(ctx context.Context, in *DeleteAccountAuditLogSinkRequest, opts ...grpc.CallOption) (*DeleteAccountAuditLogSinkResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteAccountAuditLogSinkResponse)
+	err := c.cc.Invoke(ctx, CloudService_DeleteAccountAuditLogSink_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetNamespaceCapacityInfo(ctx context.Context, in *GetNamespaceCapacityInfoRequest, opts ...grpc.CallOption) (*GetNamespaceCapacityInfoResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetNamespaceCapacityInfoResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetNamespaceCapacityInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) CreateBillingReport(ctx context.Context, in *CreateBillingReportRequest, opts ...grpc.CallOption) (*CreateBillingReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateBillingReportResponse)
+	err := c.cc.Invoke(ctx, CloudService_CreateBillingReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetBillingReport(ctx context.Context, in *GetBillingReportRequest, opts ...grpc.CallOption) (*GetBillingReportResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetBillingReportResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetBillingReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetCustomRoles(ctx context.Context, in *GetCustomRolesRequest, opts ...grpc.CallOption) (*GetCustomRolesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCustomRolesResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetCustomRoles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetCustomRole(ctx context.Context, in *GetCustomRoleRequest, opts ...grpc.CallOption) (*GetCustomRoleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCustomRoleResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetCustomRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) CreateCustomRole(ctx context.Context, in *CreateCustomRoleRequest, opts ...grpc.CallOption) (*CreateCustomRoleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateCustomRoleResponse)
+	err := c.cc.Invoke(ctx, CloudService_CreateCustomRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) UpdateCustomRole(ctx context.Context, in *UpdateCustomRoleRequest, opts ...grpc.CallOption) (*UpdateCustomRoleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateCustomRoleResponse)
+	err := c.cc.Invoke(ctx, CloudService_UpdateCustomRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) DeleteCustomRole(ctx context.Context, in *DeleteCustomRoleRequest, opts ...grpc.CallOption) (*DeleteCustomRoleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteCustomRoleResponse)
+	err := c.cc.Invoke(ctx, CloudService_DeleteCustomRole_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetUserNamespaceAssignments(ctx context.Context, in *GetUserNamespaceAssignmentsRequest, opts ...grpc.CallOption) (*GetUserNamespaceAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserNamespaceAssignmentsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetUserNamespaceAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetServiceAccountNamespaceAssignments(ctx context.Context, in *GetServiceAccountNamespaceAssignmentsRequest, opts ...grpc.CallOption) (*GetServiceAccountNamespaceAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetServiceAccountNamespaceAssignmentsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetServiceAccountNamespaceAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetUserGroupNamespaceAssignments(ctx context.Context, in *GetUserGroupNamespaceAssignmentsRequest, opts ...grpc.CallOption) (*GetUserGroupNamespaceAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserGroupNamespaceAssignmentsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetUserGroupNamespaceAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetProjects(ctx context.Context, in *GetProjectsRequest, opts ...grpc.CallOption) (*GetProjectsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetProjectsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetProjects_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetProject(ctx context.Context, in *GetProjectRequest, opts ...grpc.CallOption) (*GetProjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetProjectResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetProject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) CreateProject(ctx context.Context, in *CreateProjectRequest, opts ...grpc.CallOption) (*CreateProjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateProjectResponse)
+	err := c.cc.Invoke(ctx, CloudService_CreateProject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) UpdateProject(ctx context.Context, in *UpdateProjectRequest, opts ...grpc.CallOption) (*UpdateProjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UpdateProjectResponse)
+	err := c.cc.Invoke(ctx, CloudService_UpdateProject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) MoveNamespaceToProject(ctx context.Context, in *MoveNamespaceToProjectRequest, opts ...grpc.CallOption) (*MoveNamespaceToProjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MoveNamespaceToProjectResponse)
+	err := c.cc.Invoke(ctx, CloudService_MoveNamespaceToProject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...grpc.CallOption) (*DeleteProjectResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteProjectResponse)
+	err := c.cc.Invoke(ctx, CloudService_DeleteProject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) SetUserProjectAccess(ctx context.Context, in *SetUserProjectAccessRequest, opts ...grpc.CallOption) (*SetUserProjectAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetUserProjectAccessResponse)
+	err := c.cc.Invoke(ctx, CloudService_SetUserProjectAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) SetUserGroupProjectAccess(ctx context.Context, in *SetUserGroupProjectAccessRequest, opts ...grpc.CallOption) (*SetUserGroupProjectAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetUserGroupProjectAccessResponse)
+	err := c.cc.Invoke(ctx, CloudService_SetUserGroupProjectAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) SetServiceAccountProjectAccess(ctx context.Context, in *SetServiceAccountProjectAccessRequest, opts ...grpc.CallOption) (*SetServiceAccountProjectAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetServiceAccountProjectAccessResponse)
+	err := c.cc.Invoke(ctx, CloudService_SetServiceAccountProjectAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetUserProjectAssignments(ctx context.Context, in *GetUserProjectAssignmentsRequest, opts ...grpc.CallOption) (*GetUserProjectAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserProjectAssignmentsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetUserProjectAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetServiceAccountProjectAssignments(ctx context.Context, in *GetServiceAccountProjectAssignmentsRequest, opts ...grpc.CallOption) (*GetServiceAccountProjectAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetServiceAccountProjectAssignmentsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetServiceAccountProjectAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetUserGroupProjectAssignments(ctx context.Context, in *GetUserGroupProjectAssignmentsRequest, opts ...grpc.CallOption) (*GetUserGroupProjectAssignmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUserGroupProjectAssignmentsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetUserGroupProjectAssignments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cloudServiceClient) GetProjectScopedServiceAccounts(ctx context.Context, in *GetProjectScopedServiceAccountsRequest, opts ...grpc.CallOption) (*GetProjectScopedServiceAccountsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetProjectScopedServiceAccountsResponse)
+	err := c.cc.Invoke(ctx, CloudService_GetProjectScopedServiceAccounts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CloudServiceServer is the server API for CloudService service.
 // All implementations must embed UnimplementedCloudServiceServer
 // for forward compatibility.
@@ -709,6 +1288,8 @@ func (c *cloudServiceClient) ValidateNamespaceExportSink(ctx context.Context, in
 // WARNING: This service is currently experimental and may change in
 // incompatible ways.
 type CloudServiceServer interface {
+	// Get information about the current authenticated user or service account principal
+	GetCurrentIdentity(context.Context, *GetCurrentIdentityRequest) (*GetCurrentIdentityResponse, error)
 	// Gets all known users
 	GetUsers(context.Context, *GetUsersRequest) (*GetUsersResponse, error)
 	// Get a user
@@ -737,9 +1318,13 @@ type CloudServiceServer interface {
 	DeleteNamespace(context.Context, *DeleteNamespaceRequest) (*DeleteNamespaceResponse, error)
 	// Failover a multi-region namespace
 	FailoverNamespaceRegion(context.Context, *FailoverNamespaceRegionRequest) (*FailoverNamespaceRegionResponse, error)
+	// Deprecated: Do not use.
 	// Add a new region to a namespace
+	// Deprecated: Use the UpdateNamespace() to add new replica in the namespace spec instead.
 	AddNamespaceRegion(context.Context, *AddNamespaceRegionRequest) (*AddNamespaceRegionResponse, error)
+	// Deprecated: Do not use.
 	// Delete a region from a namespace
+	// Deprecated: Use the UpdateNamespace() to delete a replica in the namespace spec instead.
 	DeleteNamespaceRegion(context.Context, *DeleteNamespaceRegionRequest) (*DeleteNamespaceRegionResponse, error)
 	// Get all regions
 	GetRegions(context.Context, *GetRegionsRequest) (*GetRegionsResponse, error)
@@ -765,6 +1350,8 @@ type CloudServiceServer interface {
 	UpdateNexusEndpoint(context.Context, *UpdateNexusEndpointRequest) (*UpdateNexusEndpointResponse, error)
 	// Delete a nexus endpoint
 	DeleteNexusEndpoint(context.Context, *DeleteNexusEndpointRequest) (*DeleteNexusEndpointResponse, error)
+	// Move a nexus endpoint to a different project within the same account
+	MoveNexusEndpointToProject(context.Context, *MoveNexusEndpointToProjectRequest) (*MoveNexusEndpointToProjectResponse, error)
 	// Get all user groups
 	GetUserGroups(context.Context, *GetUserGroupsRequest) (*GetUserGroupsResponse, error)
 	// Get a user group
@@ -790,6 +1377,8 @@ type CloudServiceServer interface {
 	GetServiceAccounts(context.Context, *GetServiceAccountsRequest) (*GetServiceAccountsResponse, error)
 	// Update a service account.
 	UpdateServiceAccount(context.Context, *UpdateServiceAccountRequest) (*UpdateServiceAccountResponse, error)
+	// Set a service account's access to a namespace.
+	SetServiceAccountNamespaceAccess(context.Context, *SetServiceAccountNamespaceAccessRequest) (*SetServiceAccountNamespaceAccessResponse, error)
 	// Delete a service account.
 	DeleteServiceAccount(context.Context, *DeleteServiceAccountRequest) (*DeleteServiceAccountResponse, error)
 	// WARNING: Pre-Release Feature
@@ -812,6 +1401,89 @@ type CloudServiceServer interface {
 	// Validates an export sink configuration by delivering an empty test file to the specified sink.
 	// This operation verifies that the sink is correctly configured, accessible, and ready for data export.
 	ValidateNamespaceExportSink(context.Context, *ValidateNamespaceExportSinkRequest) (*ValidateNamespaceExportSinkResponse, error)
+	// Create a caller rate limit
+	CreateCallerRateLimit(context.Context, *CreateCallerRateLimitRequest) (*CreateCallerRateLimitResponse, error)
+	// Get a caller rate limit
+	GetCallerRateLimit(context.Context, *GetCallerRateLimitRequest) (*GetCallerRateLimitResponse, error)
+	// Get caller rate limits
+	GetCallerRateLimits(context.Context, *GetCallerRateLimitsRequest) (*GetCallerRateLimitsResponse, error)
+	// Update a caller rate limit
+	UpdateCallerRateLimit(context.Context, *UpdateCallerRateLimitRequest) (*UpdateCallerRateLimitResponse, error)
+	// Delete a caller rate limit
+	DeleteCallerRateLimit(context.Context, *DeleteCallerRateLimitRequest) (*DeleteCallerRateLimitResponse, error)
+	// Update the tags for a namespace
+	UpdateNamespaceTags(context.Context, *UpdateNamespaceTagsRequest) (*UpdateNamespaceTagsResponse, error)
+	// Creates a connectivity rule
+	CreateConnectivityRule(context.Context, *CreateConnectivityRuleRequest) (*CreateConnectivityRuleResponse, error)
+	// Gets a connectivity rule by id
+	GetConnectivityRule(context.Context, *GetConnectivityRuleRequest) (*GetConnectivityRuleResponse, error)
+	// Lists connectivity rules by account
+	GetConnectivityRules(context.Context, *GetConnectivityRulesRequest) (*GetConnectivityRulesResponse, error)
+	// Deletes a connectivity rule by id
+	DeleteConnectivityRule(context.Context, *DeleteConnectivityRuleRequest) (*DeleteConnectivityRuleResponse, error)
+	// Get audit logs
+	GetAuditLogs(context.Context, *GetAuditLogsRequest) (*GetAuditLogsResponse, error)
+	// Validate customer audit log sink is accessible from Temporal's workflow by delivering an empty file to the specified sink.
+	// The operation verifies that the sink is correctly configured, accessible and ready to receive audit logs.
+	ValidateAccountAuditLogSink(context.Context, *ValidateAccountAuditLogSinkRequest) (*ValidateAccountAuditLogSinkResponse, error)
+	// Create an audit log sink
+	CreateAccountAuditLogSink(context.Context, *CreateAccountAuditLogSinkRequest) (*CreateAccountAuditLogSinkResponse, error)
+	// Get an audit log sink
+	GetAccountAuditLogSink(context.Context, *GetAccountAuditLogSinkRequest) (*GetAccountAuditLogSinkResponse, error)
+	// Get audit log sinks
+	GetAccountAuditLogSinks(context.Context, *GetAccountAuditLogSinksRequest) (*GetAccountAuditLogSinksResponse, error)
+	// Update an audit log sink
+	UpdateAccountAuditLogSink(context.Context, *UpdateAccountAuditLogSinkRequest) (*UpdateAccountAuditLogSinkResponse, error)
+	// Delete an audit log sink
+	DeleteAccountAuditLogSink(context.Context, *DeleteAccountAuditLogSinkRequest) (*DeleteAccountAuditLogSinkResponse, error)
+	// Get namespace capacity information
+	GetNamespaceCapacityInfo(context.Context, *GetNamespaceCapacityInfoRequest) (*GetNamespaceCapacityInfoResponse, error)
+	// Create a billing report
+	CreateBillingReport(context.Context, *CreateBillingReportRequest) (*CreateBillingReportResponse, error)
+	// Get a billing report
+	GetBillingReport(context.Context, *GetBillingReportRequest) (*GetBillingReportResponse, error)
+	// Get custom roles
+	GetCustomRoles(context.Context, *GetCustomRolesRequest) (*GetCustomRolesResponse, error)
+	// Get a custom role
+	GetCustomRole(context.Context, *GetCustomRoleRequest) (*GetCustomRoleResponse, error)
+	// Create a custom role
+	CreateCustomRole(context.Context, *CreateCustomRoleRequest) (*CreateCustomRoleResponse, error)
+	// Update a custom role
+	UpdateCustomRole(context.Context, *UpdateCustomRoleRequest) (*UpdateCustomRoleResponse, error)
+	// Delete a custom role
+	DeleteCustomRole(context.Context, *DeleteCustomRoleRequest) (*DeleteCustomRoleResponse, error)
+	// Get users with access to a namespace
+	GetUserNamespaceAssignments(context.Context, *GetUserNamespaceAssignmentsRequest) (*GetUserNamespaceAssignmentsResponse, error)
+	// Get service accounts with access to a namespace
+	GetServiceAccountNamespaceAssignments(context.Context, *GetServiceAccountNamespaceAssignmentsRequest) (*GetServiceAccountNamespaceAssignmentsResponse, error)
+	// Get user groups with access to a namespace
+	GetUserGroupNamespaceAssignments(context.Context, *GetUserGroupNamespaceAssignmentsRequest) (*GetUserGroupNamespaceAssignmentsResponse, error)
+	// Get all projects
+	GetProjects(context.Context, *GetProjectsRequest) (*GetProjectsResponse, error)
+	// Get a project
+	GetProject(context.Context, *GetProjectRequest) (*GetProjectResponse, error)
+	// Create a new project
+	CreateProject(context.Context, *CreateProjectRequest) (*CreateProjectResponse, error)
+	// Update a project
+	UpdateProject(context.Context, *UpdateProjectRequest) (*UpdateProjectResponse, error)
+	// Move a namespace to a different project within the same account
+	MoveNamespaceToProject(context.Context, *MoveNamespaceToProjectRequest) (*MoveNamespaceToProjectResponse, error)
+	// Delete a project
+	DeleteProject(context.Context, *DeleteProjectRequest) (*DeleteProjectResponse, error)
+	// Set a user's access to a project
+	SetUserProjectAccess(context.Context, *SetUserProjectAccessRequest) (*SetUserProjectAccessResponse, error)
+	// Set a user group's access to a project
+	SetUserGroupProjectAccess(context.Context, *SetUserGroupProjectAccessRequest) (*SetUserGroupProjectAccessResponse, error)
+	// Set a service account's access to a project
+	SetServiceAccountProjectAccess(context.Context, *SetServiceAccountProjectAccessRequest) (*SetServiceAccountProjectAccessResponse, error)
+	// Get users with access to a project
+	GetUserProjectAssignments(context.Context, *GetUserProjectAssignmentsRequest) (*GetUserProjectAssignmentsResponse, error)
+	// Get service accounts with access to a project
+	GetServiceAccountProjectAssignments(context.Context, *GetServiceAccountProjectAssignmentsRequest) (*GetServiceAccountProjectAssignmentsResponse, error)
+	// Get user groups with access to a project
+	GetUserGroupProjectAssignments(context.Context, *GetUserGroupProjectAssignmentsRequest) (*GetUserGroupProjectAssignmentsResponse, error)
+	// Get service accounts scoped to a project
+	GetProjectScopedServiceAccounts(context.Context, *GetProjectScopedServiceAccountsRequest) (*GetProjectScopedServiceAccountsResponse, error)
 	mustEmbedUnimplementedCloudServiceServer()
 }
 
@@ -822,6 +1494,9 @@ type CloudServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCloudServiceServer struct{}
 
+func (UnimplementedCloudServiceServer) GetCurrentIdentity(context.Context, *GetCurrentIdentityRequest) (*GetCurrentIdentityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCurrentIdentity not implemented")
+}
 func (UnimplementedCloudServiceServer) GetUsers(context.Context, *GetUsersRequest) (*GetUsersResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUsers not implemented")
 }
@@ -906,6 +1581,9 @@ func (UnimplementedCloudServiceServer) UpdateNexusEndpoint(context.Context, *Upd
 func (UnimplementedCloudServiceServer) DeleteNexusEndpoint(context.Context, *DeleteNexusEndpointRequest) (*DeleteNexusEndpointResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteNexusEndpoint not implemented")
 }
+func (UnimplementedCloudServiceServer) MoveNexusEndpointToProject(context.Context, *MoveNexusEndpointToProjectRequest) (*MoveNexusEndpointToProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MoveNexusEndpointToProject not implemented")
+}
 func (UnimplementedCloudServiceServer) GetUserGroups(context.Context, *GetUserGroupsRequest) (*GetUserGroupsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserGroups not implemented")
 }
@@ -945,6 +1623,9 @@ func (UnimplementedCloudServiceServer) GetServiceAccounts(context.Context, *GetS
 func (UnimplementedCloudServiceServer) UpdateServiceAccount(context.Context, *UpdateServiceAccountRequest) (*UpdateServiceAccountResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateServiceAccount not implemented")
 }
+func (UnimplementedCloudServiceServer) SetServiceAccountNamespaceAccess(context.Context, *SetServiceAccountNamespaceAccessRequest) (*SetServiceAccountNamespaceAccessResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetServiceAccountNamespaceAccess not implemented")
+}
 func (UnimplementedCloudServiceServer) DeleteServiceAccount(context.Context, *DeleteServiceAccountRequest) (*DeleteServiceAccountResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteServiceAccount not implemented")
 }
@@ -975,6 +1656,129 @@ func (UnimplementedCloudServiceServer) DeleteNamespaceExportSink(context.Context
 func (UnimplementedCloudServiceServer) ValidateNamespaceExportSink(context.Context, *ValidateNamespaceExportSinkRequest) (*ValidateNamespaceExportSinkResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ValidateNamespaceExportSink not implemented")
 }
+func (UnimplementedCloudServiceServer) CreateCallerRateLimit(context.Context, *CreateCallerRateLimitRequest) (*CreateCallerRateLimitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateCallerRateLimit not implemented")
+}
+func (UnimplementedCloudServiceServer) GetCallerRateLimit(context.Context, *GetCallerRateLimitRequest) (*GetCallerRateLimitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCallerRateLimit not implemented")
+}
+func (UnimplementedCloudServiceServer) GetCallerRateLimits(context.Context, *GetCallerRateLimitsRequest) (*GetCallerRateLimitsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCallerRateLimits not implemented")
+}
+func (UnimplementedCloudServiceServer) UpdateCallerRateLimit(context.Context, *UpdateCallerRateLimitRequest) (*UpdateCallerRateLimitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateCallerRateLimit not implemented")
+}
+func (UnimplementedCloudServiceServer) DeleteCallerRateLimit(context.Context, *DeleteCallerRateLimitRequest) (*DeleteCallerRateLimitResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteCallerRateLimit not implemented")
+}
+func (UnimplementedCloudServiceServer) UpdateNamespaceTags(context.Context, *UpdateNamespaceTagsRequest) (*UpdateNamespaceTagsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateNamespaceTags not implemented")
+}
+func (UnimplementedCloudServiceServer) CreateConnectivityRule(context.Context, *CreateConnectivityRuleRequest) (*CreateConnectivityRuleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateConnectivityRule not implemented")
+}
+func (UnimplementedCloudServiceServer) GetConnectivityRule(context.Context, *GetConnectivityRuleRequest) (*GetConnectivityRuleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetConnectivityRule not implemented")
+}
+func (UnimplementedCloudServiceServer) GetConnectivityRules(context.Context, *GetConnectivityRulesRequest) (*GetConnectivityRulesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetConnectivityRules not implemented")
+}
+func (UnimplementedCloudServiceServer) DeleteConnectivityRule(context.Context, *DeleteConnectivityRuleRequest) (*DeleteConnectivityRuleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteConnectivityRule not implemented")
+}
+func (UnimplementedCloudServiceServer) GetAuditLogs(context.Context, *GetAuditLogsRequest) (*GetAuditLogsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAuditLogs not implemented")
+}
+func (UnimplementedCloudServiceServer) ValidateAccountAuditLogSink(context.Context, *ValidateAccountAuditLogSinkRequest) (*ValidateAccountAuditLogSinkResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ValidateAccountAuditLogSink not implemented")
+}
+func (UnimplementedCloudServiceServer) CreateAccountAuditLogSink(context.Context, *CreateAccountAuditLogSinkRequest) (*CreateAccountAuditLogSinkResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateAccountAuditLogSink not implemented")
+}
+func (UnimplementedCloudServiceServer) GetAccountAuditLogSink(context.Context, *GetAccountAuditLogSinkRequest) (*GetAccountAuditLogSinkResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAccountAuditLogSink not implemented")
+}
+func (UnimplementedCloudServiceServer) GetAccountAuditLogSinks(context.Context, *GetAccountAuditLogSinksRequest) (*GetAccountAuditLogSinksResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAccountAuditLogSinks not implemented")
+}
+func (UnimplementedCloudServiceServer) UpdateAccountAuditLogSink(context.Context, *UpdateAccountAuditLogSinkRequest) (*UpdateAccountAuditLogSinkResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateAccountAuditLogSink not implemented")
+}
+func (UnimplementedCloudServiceServer) DeleteAccountAuditLogSink(context.Context, *DeleteAccountAuditLogSinkRequest) (*DeleteAccountAuditLogSinkResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteAccountAuditLogSink not implemented")
+}
+func (UnimplementedCloudServiceServer) GetNamespaceCapacityInfo(context.Context, *GetNamespaceCapacityInfoRequest) (*GetNamespaceCapacityInfoResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNamespaceCapacityInfo not implemented")
+}
+func (UnimplementedCloudServiceServer) CreateBillingReport(context.Context, *CreateBillingReportRequest) (*CreateBillingReportResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateBillingReport not implemented")
+}
+func (UnimplementedCloudServiceServer) GetBillingReport(context.Context, *GetBillingReportRequest) (*GetBillingReportResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetBillingReport not implemented")
+}
+func (UnimplementedCloudServiceServer) GetCustomRoles(context.Context, *GetCustomRolesRequest) (*GetCustomRolesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCustomRoles not implemented")
+}
+func (UnimplementedCloudServiceServer) GetCustomRole(context.Context, *GetCustomRoleRequest) (*GetCustomRoleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCustomRole not implemented")
+}
+func (UnimplementedCloudServiceServer) CreateCustomRole(context.Context, *CreateCustomRoleRequest) (*CreateCustomRoleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateCustomRole not implemented")
+}
+func (UnimplementedCloudServiceServer) UpdateCustomRole(context.Context, *UpdateCustomRoleRequest) (*UpdateCustomRoleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateCustomRole not implemented")
+}
+func (UnimplementedCloudServiceServer) DeleteCustomRole(context.Context, *DeleteCustomRoleRequest) (*DeleteCustomRoleResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteCustomRole not implemented")
+}
+func (UnimplementedCloudServiceServer) GetUserNamespaceAssignments(context.Context, *GetUserNamespaceAssignmentsRequest) (*GetUserNamespaceAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserNamespaceAssignments not implemented")
+}
+func (UnimplementedCloudServiceServer) GetServiceAccountNamespaceAssignments(context.Context, *GetServiceAccountNamespaceAssignmentsRequest) (*GetServiceAccountNamespaceAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetServiceAccountNamespaceAssignments not implemented")
+}
+func (UnimplementedCloudServiceServer) GetUserGroupNamespaceAssignments(context.Context, *GetUserGroupNamespaceAssignmentsRequest) (*GetUserGroupNamespaceAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserGroupNamespaceAssignments not implemented")
+}
+func (UnimplementedCloudServiceServer) GetProjects(context.Context, *GetProjectsRequest) (*GetProjectsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetProjects not implemented")
+}
+func (UnimplementedCloudServiceServer) GetProject(context.Context, *GetProjectRequest) (*GetProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetProject not implemented")
+}
+func (UnimplementedCloudServiceServer) CreateProject(context.Context, *CreateProjectRequest) (*CreateProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateProject not implemented")
+}
+func (UnimplementedCloudServiceServer) UpdateProject(context.Context, *UpdateProjectRequest) (*UpdateProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateProject not implemented")
+}
+func (UnimplementedCloudServiceServer) MoveNamespaceToProject(context.Context, *MoveNamespaceToProjectRequest) (*MoveNamespaceToProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MoveNamespaceToProject not implemented")
+}
+func (UnimplementedCloudServiceServer) DeleteProject(context.Context, *DeleteProjectRequest) (*DeleteProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteProject not implemented")
+}
+func (UnimplementedCloudServiceServer) SetUserProjectAccess(context.Context, *SetUserProjectAccessRequest) (*SetUserProjectAccessResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetUserProjectAccess not implemented")
+}
+func (UnimplementedCloudServiceServer) SetUserGroupProjectAccess(context.Context, *SetUserGroupProjectAccessRequest) (*SetUserGroupProjectAccessResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetUserGroupProjectAccess not implemented")
+}
+func (UnimplementedCloudServiceServer) SetServiceAccountProjectAccess(context.Context, *SetServiceAccountProjectAccessRequest) (*SetServiceAccountProjectAccessResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetServiceAccountProjectAccess not implemented")
+}
+func (UnimplementedCloudServiceServer) GetUserProjectAssignments(context.Context, *GetUserProjectAssignmentsRequest) (*GetUserProjectAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserProjectAssignments not implemented")
+}
+func (UnimplementedCloudServiceServer) GetServiceAccountProjectAssignments(context.Context, *GetServiceAccountProjectAssignmentsRequest) (*GetServiceAccountProjectAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetServiceAccountProjectAssignments not implemented")
+}
+func (UnimplementedCloudServiceServer) GetUserGroupProjectAssignments(context.Context, *GetUserGroupProjectAssignmentsRequest) (*GetUserGroupProjectAssignmentsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserGroupProjectAssignments not implemented")
+}
+func (UnimplementedCloudServiceServer) GetProjectScopedServiceAccounts(context.Context, *GetProjectScopedServiceAccountsRequest) (*GetProjectScopedServiceAccountsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetProjectScopedServiceAccounts not implemented")
+}
 func (UnimplementedCloudServiceServer) mustEmbedUnimplementedCloudServiceServer() {}
 func (UnimplementedCloudServiceServer) testEmbeddedByValue()                      {}
 
@@ -994,6 +1798,24 @@ func RegisterCloudServiceServer(s grpc.ServiceRegistrar, srv CloudServiceServer)
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&CloudService_ServiceDesc, srv)
+}
+
+func _CloudService_GetCurrentIdentity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCurrentIdentityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetCurrentIdentity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetCurrentIdentity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetCurrentIdentity(ctx, req.(*GetCurrentIdentityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _CloudService_GetUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1500,6 +2322,24 @@ func _CloudService_DeleteNexusEndpoint_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CloudService_MoveNexusEndpointToProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MoveNexusEndpointToProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).MoveNexusEndpointToProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_MoveNexusEndpointToProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).MoveNexusEndpointToProject(ctx, req.(*MoveNexusEndpointToProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CloudService_GetUserGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserGroupsRequest)
 	if err := dec(in); err != nil {
@@ -1734,6 +2574,24 @@ func _CloudService_UpdateServiceAccount_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CloudService_SetServiceAccountNamespaceAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetServiceAccountNamespaceAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).SetServiceAccountNamespaceAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_SetServiceAccountNamespaceAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).SetServiceAccountNamespaceAccess(ctx, req.(*SetServiceAccountNamespaceAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _CloudService_DeleteServiceAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteServiceAccountRequest)
 	if err := dec(in); err != nil {
@@ -1914,6 +2772,744 @@ func _CloudService_ValidateNamespaceExportSink_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CloudService_CreateCallerRateLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCallerRateLimitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).CreateCallerRateLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_CreateCallerRateLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).CreateCallerRateLimit(ctx, req.(*CreateCallerRateLimitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetCallerRateLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCallerRateLimitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetCallerRateLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetCallerRateLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetCallerRateLimit(ctx, req.(*GetCallerRateLimitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetCallerRateLimits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCallerRateLimitsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetCallerRateLimits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetCallerRateLimits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetCallerRateLimits(ctx, req.(*GetCallerRateLimitsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_UpdateCallerRateLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateCallerRateLimitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).UpdateCallerRateLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_UpdateCallerRateLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).UpdateCallerRateLimit(ctx, req.(*UpdateCallerRateLimitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_DeleteCallerRateLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteCallerRateLimitRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).DeleteCallerRateLimit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_DeleteCallerRateLimit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).DeleteCallerRateLimit(ctx, req.(*DeleteCallerRateLimitRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_UpdateNamespaceTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateNamespaceTagsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).UpdateNamespaceTags(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_UpdateNamespaceTags_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).UpdateNamespaceTags(ctx, req.(*UpdateNamespaceTagsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_CreateConnectivityRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateConnectivityRuleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).CreateConnectivityRule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_CreateConnectivityRule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).CreateConnectivityRule(ctx, req.(*CreateConnectivityRuleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetConnectivityRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetConnectivityRuleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetConnectivityRule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetConnectivityRule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetConnectivityRule(ctx, req.(*GetConnectivityRuleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetConnectivityRules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetConnectivityRulesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetConnectivityRules(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetConnectivityRules_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetConnectivityRules(ctx, req.(*GetConnectivityRulesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_DeleteConnectivityRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteConnectivityRuleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).DeleteConnectivityRule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_DeleteConnectivityRule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).DeleteConnectivityRule(ctx, req.(*DeleteConnectivityRuleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetAuditLogs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAuditLogsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetAuditLogs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetAuditLogs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetAuditLogs(ctx, req.(*GetAuditLogsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_ValidateAccountAuditLogSink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ValidateAccountAuditLogSinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).ValidateAccountAuditLogSink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_ValidateAccountAuditLogSink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).ValidateAccountAuditLogSink(ctx, req.(*ValidateAccountAuditLogSinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_CreateAccountAuditLogSink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateAccountAuditLogSinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).CreateAccountAuditLogSink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_CreateAccountAuditLogSink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).CreateAccountAuditLogSink(ctx, req.(*CreateAccountAuditLogSinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetAccountAuditLogSink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAccountAuditLogSinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetAccountAuditLogSink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetAccountAuditLogSink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetAccountAuditLogSink(ctx, req.(*GetAccountAuditLogSinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetAccountAuditLogSinks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAccountAuditLogSinksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetAccountAuditLogSinks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetAccountAuditLogSinks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetAccountAuditLogSinks(ctx, req.(*GetAccountAuditLogSinksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_UpdateAccountAuditLogSink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateAccountAuditLogSinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).UpdateAccountAuditLogSink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_UpdateAccountAuditLogSink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).UpdateAccountAuditLogSink(ctx, req.(*UpdateAccountAuditLogSinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_DeleteAccountAuditLogSink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteAccountAuditLogSinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).DeleteAccountAuditLogSink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_DeleteAccountAuditLogSink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).DeleteAccountAuditLogSink(ctx, req.(*DeleteAccountAuditLogSinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetNamespaceCapacityInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetNamespaceCapacityInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetNamespaceCapacityInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetNamespaceCapacityInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetNamespaceCapacityInfo(ctx, req.(*GetNamespaceCapacityInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_CreateBillingReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateBillingReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).CreateBillingReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_CreateBillingReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).CreateBillingReport(ctx, req.(*CreateBillingReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetBillingReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetBillingReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetBillingReport(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetBillingReport_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetBillingReport(ctx, req.(*GetBillingReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetCustomRoles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCustomRolesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetCustomRoles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetCustomRoles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetCustomRoles(ctx, req.(*GetCustomRolesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetCustomRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCustomRoleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetCustomRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetCustomRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetCustomRole(ctx, req.(*GetCustomRoleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_CreateCustomRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCustomRoleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).CreateCustomRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_CreateCustomRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).CreateCustomRole(ctx, req.(*CreateCustomRoleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_UpdateCustomRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateCustomRoleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).UpdateCustomRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_UpdateCustomRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).UpdateCustomRole(ctx, req.(*UpdateCustomRoleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_DeleteCustomRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteCustomRoleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).DeleteCustomRole(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_DeleteCustomRole_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).DeleteCustomRole(ctx, req.(*DeleteCustomRoleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetUserNamespaceAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserNamespaceAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetUserNamespaceAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetUserNamespaceAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetUserNamespaceAssignments(ctx, req.(*GetUserNamespaceAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetServiceAccountNamespaceAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetServiceAccountNamespaceAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetServiceAccountNamespaceAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetServiceAccountNamespaceAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetServiceAccountNamespaceAssignments(ctx, req.(*GetServiceAccountNamespaceAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetUserGroupNamespaceAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserGroupNamespaceAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetUserGroupNamespaceAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetUserGroupNamespaceAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetUserGroupNamespaceAssignments(ctx, req.(*GetUserGroupNamespaceAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetProjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetProjectsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetProjects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetProjects_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetProjects(ctx, req.(*GetProjectsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetProject(ctx, req.(*GetProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_CreateProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).CreateProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_CreateProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).CreateProject(ctx, req.(*CreateProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_UpdateProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).UpdateProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_UpdateProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).UpdateProject(ctx, req.(*UpdateProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_MoveNamespaceToProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MoveNamespaceToProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).MoveNamespaceToProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_MoveNamespaceToProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).MoveNamespaceToProject(ctx, req.(*MoveNamespaceToProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_DeleteProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).DeleteProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_DeleteProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).DeleteProject(ctx, req.(*DeleteProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_SetUserProjectAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetUserProjectAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).SetUserProjectAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_SetUserProjectAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).SetUserProjectAccess(ctx, req.(*SetUserProjectAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_SetUserGroupProjectAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetUserGroupProjectAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).SetUserGroupProjectAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_SetUserGroupProjectAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).SetUserGroupProjectAccess(ctx, req.(*SetUserGroupProjectAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_SetServiceAccountProjectAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetServiceAccountProjectAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).SetServiceAccountProjectAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_SetServiceAccountProjectAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).SetServiceAccountProjectAccess(ctx, req.(*SetServiceAccountProjectAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetUserProjectAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserProjectAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetUserProjectAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetUserProjectAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetUserProjectAssignments(ctx, req.(*GetUserProjectAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetServiceAccountProjectAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetServiceAccountProjectAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetServiceAccountProjectAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetServiceAccountProjectAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetServiceAccountProjectAssignments(ctx, req.(*GetServiceAccountProjectAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetUserGroupProjectAssignments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUserGroupProjectAssignmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetUserGroupProjectAssignments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetUserGroupProjectAssignments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetUserGroupProjectAssignments(ctx, req.(*GetUserGroupProjectAssignmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CloudService_GetProjectScopedServiceAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetProjectScopedServiceAccountsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CloudServiceServer).GetProjectScopedServiceAccounts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CloudService_GetProjectScopedServiceAccounts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CloudServiceServer).GetProjectScopedServiceAccounts(ctx, req.(*GetProjectScopedServiceAccountsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CloudService_ServiceDesc is the grpc.ServiceDesc for CloudService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1921,6 +3517,10 @@ var CloudService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "temporal.api.cloud.cloudservice.v1.CloudService",
 	HandlerType: (*CloudServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetCurrentIdentity",
+			Handler:    _CloudService_GetCurrentIdentity_Handler,
+		},
 		{
 			MethodName: "GetUsers",
 			Handler:    _CloudService_GetUsers_Handler,
@@ -2034,6 +3634,10 @@ var CloudService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CloudService_DeleteNexusEndpoint_Handler,
 		},
 		{
+			MethodName: "MoveNexusEndpointToProject",
+			Handler:    _CloudService_MoveNexusEndpointToProject_Handler,
+		},
+		{
 			MethodName: "GetUserGroups",
 			Handler:    _CloudService_GetUserGroups_Handler,
 		},
@@ -2086,6 +3690,10 @@ var CloudService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _CloudService_UpdateServiceAccount_Handler,
 		},
 		{
+			MethodName: "SetServiceAccountNamespaceAccess",
+			Handler:    _CloudService_SetServiceAccountNamespaceAccess_Handler,
+		},
+		{
 			MethodName: "DeleteServiceAccount",
 			Handler:    _CloudService_DeleteServiceAccount_Handler,
 		},
@@ -2124,6 +3732,170 @@ var CloudService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ValidateNamespaceExportSink",
 			Handler:    _CloudService_ValidateNamespaceExportSink_Handler,
+		},
+		{
+			MethodName: "CreateCallerRateLimit",
+			Handler:    _CloudService_CreateCallerRateLimit_Handler,
+		},
+		{
+			MethodName: "GetCallerRateLimit",
+			Handler:    _CloudService_GetCallerRateLimit_Handler,
+		},
+		{
+			MethodName: "GetCallerRateLimits",
+			Handler:    _CloudService_GetCallerRateLimits_Handler,
+		},
+		{
+			MethodName: "UpdateCallerRateLimit",
+			Handler:    _CloudService_UpdateCallerRateLimit_Handler,
+		},
+		{
+			MethodName: "DeleteCallerRateLimit",
+			Handler:    _CloudService_DeleteCallerRateLimit_Handler,
+		},
+		{
+			MethodName: "UpdateNamespaceTags",
+			Handler:    _CloudService_UpdateNamespaceTags_Handler,
+		},
+		{
+			MethodName: "CreateConnectivityRule",
+			Handler:    _CloudService_CreateConnectivityRule_Handler,
+		},
+		{
+			MethodName: "GetConnectivityRule",
+			Handler:    _CloudService_GetConnectivityRule_Handler,
+		},
+		{
+			MethodName: "GetConnectivityRules",
+			Handler:    _CloudService_GetConnectivityRules_Handler,
+		},
+		{
+			MethodName: "DeleteConnectivityRule",
+			Handler:    _CloudService_DeleteConnectivityRule_Handler,
+		},
+		{
+			MethodName: "GetAuditLogs",
+			Handler:    _CloudService_GetAuditLogs_Handler,
+		},
+		{
+			MethodName: "ValidateAccountAuditLogSink",
+			Handler:    _CloudService_ValidateAccountAuditLogSink_Handler,
+		},
+		{
+			MethodName: "CreateAccountAuditLogSink",
+			Handler:    _CloudService_CreateAccountAuditLogSink_Handler,
+		},
+		{
+			MethodName: "GetAccountAuditLogSink",
+			Handler:    _CloudService_GetAccountAuditLogSink_Handler,
+		},
+		{
+			MethodName: "GetAccountAuditLogSinks",
+			Handler:    _CloudService_GetAccountAuditLogSinks_Handler,
+		},
+		{
+			MethodName: "UpdateAccountAuditLogSink",
+			Handler:    _CloudService_UpdateAccountAuditLogSink_Handler,
+		},
+		{
+			MethodName: "DeleteAccountAuditLogSink",
+			Handler:    _CloudService_DeleteAccountAuditLogSink_Handler,
+		},
+		{
+			MethodName: "GetNamespaceCapacityInfo",
+			Handler:    _CloudService_GetNamespaceCapacityInfo_Handler,
+		},
+		{
+			MethodName: "CreateBillingReport",
+			Handler:    _CloudService_CreateBillingReport_Handler,
+		},
+		{
+			MethodName: "GetBillingReport",
+			Handler:    _CloudService_GetBillingReport_Handler,
+		},
+		{
+			MethodName: "GetCustomRoles",
+			Handler:    _CloudService_GetCustomRoles_Handler,
+		},
+		{
+			MethodName: "GetCustomRole",
+			Handler:    _CloudService_GetCustomRole_Handler,
+		},
+		{
+			MethodName: "CreateCustomRole",
+			Handler:    _CloudService_CreateCustomRole_Handler,
+		},
+		{
+			MethodName: "UpdateCustomRole",
+			Handler:    _CloudService_UpdateCustomRole_Handler,
+		},
+		{
+			MethodName: "DeleteCustomRole",
+			Handler:    _CloudService_DeleteCustomRole_Handler,
+		},
+		{
+			MethodName: "GetUserNamespaceAssignments",
+			Handler:    _CloudService_GetUserNamespaceAssignments_Handler,
+		},
+		{
+			MethodName: "GetServiceAccountNamespaceAssignments",
+			Handler:    _CloudService_GetServiceAccountNamespaceAssignments_Handler,
+		},
+		{
+			MethodName: "GetUserGroupNamespaceAssignments",
+			Handler:    _CloudService_GetUserGroupNamespaceAssignments_Handler,
+		},
+		{
+			MethodName: "GetProjects",
+			Handler:    _CloudService_GetProjects_Handler,
+		},
+		{
+			MethodName: "GetProject",
+			Handler:    _CloudService_GetProject_Handler,
+		},
+		{
+			MethodName: "CreateProject",
+			Handler:    _CloudService_CreateProject_Handler,
+		},
+		{
+			MethodName: "UpdateProject",
+			Handler:    _CloudService_UpdateProject_Handler,
+		},
+		{
+			MethodName: "MoveNamespaceToProject",
+			Handler:    _CloudService_MoveNamespaceToProject_Handler,
+		},
+		{
+			MethodName: "DeleteProject",
+			Handler:    _CloudService_DeleteProject_Handler,
+		},
+		{
+			MethodName: "SetUserProjectAccess",
+			Handler:    _CloudService_SetUserProjectAccess_Handler,
+		},
+		{
+			MethodName: "SetUserGroupProjectAccess",
+			Handler:    _CloudService_SetUserGroupProjectAccess_Handler,
+		},
+		{
+			MethodName: "SetServiceAccountProjectAccess",
+			Handler:    _CloudService_SetServiceAccountProjectAccess_Handler,
+		},
+		{
+			MethodName: "GetUserProjectAssignments",
+			Handler:    _CloudService_GetUserProjectAssignments_Handler,
+		},
+		{
+			MethodName: "GetServiceAccountProjectAssignments",
+			Handler:    _CloudService_GetServiceAccountProjectAssignments_Handler,
+		},
+		{
+			MethodName: "GetUserGroupProjectAssignments",
+			Handler:    _CloudService_GetUserGroupProjectAssignments_Handler,
+		},
+		{
+			MethodName: "GetProjectScopedServiceAccounts",
+			Handler:    _CloudService_GetProjectScopedServiceAccounts_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
