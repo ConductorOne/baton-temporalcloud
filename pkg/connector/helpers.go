@@ -23,6 +23,7 @@ import (
 	identityv1 "go.temporal.io/cloud-sdk/api/identity/v1"
 	namespacev1 "go.temporal.io/cloud-sdk/api/namespace/v1"
 	operationv1 "go.temporal.io/cloud-sdk/api/operation/v1"
+	projectv1 "go.temporal.io/cloud-sdk/api/project/v1"
 )
 
 // protoUserToResource builds a user resource. Temporal Cloud's GetUsers returns
@@ -74,6 +75,15 @@ func protoNamespaceToResource(proto *namespacev1.Namespace) (*v2.Resource, error
 	}
 
 	return ns, nil
+}
+
+func protoProjectToResource(proto *projectv1.Project) (*v2.Resource, error) {
+	name := proto.GetSpec().GetDisplayName()
+	if name == "" {
+		name = proto.GetId()
+	}
+
+	return rs.NewResource(name, projectResourceType, proto.GetId(), rs.WithDescription(proto.GetSpec().GetDescription()))
 }
 
 func protoAccountRoleToResource(proto identityv1.AccountAccess_Role, accountID string) (*v2.Resource, error) {
@@ -256,6 +266,11 @@ func namespaceAccessPermissionFromString(in string) identityv1.NamespaceAccess_P
 	return identityv1.NamespaceAccess_Permission(rv)
 }
 
+func projectRoleFromString(in string) identityv1.ProjectAccess_ProjectRole {
+	needle := fromStringToEnum("PROJECT_ROLE", in)
+	return identityv1.ProjectAccess_ProjectRole(identityv1.ProjectAccess_ProjectRole_value[needle])
+}
+
 func AccountAccessRoleFromID(in string, accountID string) identityv1.AccountAccess_Role {
 	if strings.HasSuffix(in, accountID) { // handle legacy admin role ID
 		return identityv1.AccountAccess_ROLE_ADMIN
@@ -276,6 +291,10 @@ func namespacePermissionName(in identityv1.NamespaceAccess_Permission) string {
 	return strings.ToLower(strings.TrimPrefix(in.String(), "PERMISSION_"))
 }
 
+func projectRoleName(in identityv1.ProjectAccess_ProjectRole) string {
+	return strings.ToLower(strings.TrimPrefix(in.String(), "PROJECT_ROLE_"))
+}
+
 func getAccountRoleID(in identityv1.AccountAccess_Role, accountID string) string {
 	return fmt.Sprintf("%s-%s", accountID, accountRoleName(in))
 }
@@ -288,6 +307,11 @@ func accountRoleDisplayName(in identityv1.AccountAccess_Role) string {
 func namespacePermissionDisplayName(in identityv1.NamespaceAccess_Permission, ns string) string {
 	hr := humanReadableEnum("PERMISSION", in.String())
 	return fmt.Sprintf("Namespace %s %s", ns, hr)
+}
+
+func projectRoleDisplayName(in identityv1.ProjectAccess_ProjectRole, project string) string {
+	hr := humanReadableEnum("PROJECT_ROLE", in.String())
+	return fmt.Sprintf("Project %s %s", project, hr)
 }
 
 func humanReadableEnum(prefix string, s string) string {

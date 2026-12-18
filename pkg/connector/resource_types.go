@@ -27,6 +27,11 @@ var namespaceResourceType = &v2.ResourceType{
 	DisplayName: "Namespace",
 }
 
+var projectResourceType = &v2.ResourceType{
+	Id:          "project",
+	DisplayName: "Project",
+}
+
 var accountRoleResourceType = &v2.ResourceType{
 	Id:          "account-role",
 	DisplayName: "Account Role",
