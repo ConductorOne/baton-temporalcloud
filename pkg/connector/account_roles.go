@@ -166,15 +166,7 @@ func (o *accountRoleBuilder) Grant(ctx context.Context, principal *v2.Resource, 
 	user := userResp.GetUser()
 	spec := user.GetSpec()
 
-	newSpec := &identityv1.UserSpec{
-		Email: spec.GetEmail(),
-		Access: &identityv1.Access{
-			NamespaceAccesses: spec.GetAccess().GetNamespaceAccesses(),
-			AccountAccess: &identityv1.AccountAccess{
-				Role: newRole,
-			},
-		},
-	}
+	newSpec := specWithAccountRole(spec, newRole)
 
 	req := &cloudservicev1.UpdateUserRequest{UserId: userID, Spec: newSpec, ResourceVersion: userResp.GetUser().GetResourceVersion()}
 	resp, err := o.client.UpdateUser(ctx, req)
@@ -261,15 +253,7 @@ func (o *accountRoleBuilder) Revoke(ctx context.Context, g *v2.Grant) (annotatio
 		return annos, fmt.Errorf("baton-temporalcloud: user already has %s role", downgradedRole)
 	}
 
-	newSpec := &identityv1.UserSpec{
-		Email: spec.GetEmail(),
-		Access: &identityv1.Access{
-			NamespaceAccesses: spec.GetAccess().GetNamespaceAccesses(),
-			AccountAccess: &identityv1.AccountAccess{
-				Role: downgradedRole,
-			},
-		},
-	}
+	newSpec := specWithAccountRole(spec, downgradedRole)
 
 	req := &cloudservicev1.UpdateUserRequest{UserId: userID, Spec: newSpec, ResourceVersion: userResp.GetUser().GetResourceVersion()}
 	resp, err := o.client.UpdateUser(ctx, req)
@@ -298,6 +282,20 @@ func (o *accountRoleBuilder) Revoke(ctx context.Context, g *v2.Grant) (annotatio
 	annos.Append(&v2.RequestId{RequestId: requestID})
 
 	return annos, nil
+}
+
+// specWithAccountRole returns a copy of spec with the account role replaced. UpdateUser overwrites the whole spec,
+// so the namespace, project and custom role access has to be carried over.
+func specWithAccountRole(spec *identityv1.UserSpec, role identityv1.AccountAccess_Role) *identityv1.UserSpec {
+	newSpec := proto.CloneOf(spec)
+	if newSpec.GetAccess() == nil {
+		newSpec.Access = &identityv1.Access{}
+	}
+	if newSpec.GetAccess().GetAccountAccess() == nil {
+		newSpec.Access.AccountAccess = &identityv1.AccountAccess{}
+	}
+	newSpec.Access.AccountAccess.Role = role
+	return newSpec
 }
 
 func newAccountBuilder(client *client.Client) *accountRoleBuilder {

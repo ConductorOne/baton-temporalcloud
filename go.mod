@@ -9,7 +9,7 @@ require (
 	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0
 	github.com/quasilyte/go-ruleguard/dsl v0.3.23
 	github.com/stretchr/testify v1.12.1
-	go.temporal.io/cloud-sdk v0.3.1
+	go.temporal.io/cloud-sdk v0.24.0
 	go.uber.org/zap v1.28.0
 	golang.org/x/text v0.44.0
 	google.golang.org/grpc v1.85.0

@@ -28,6 +28,17 @@
     },
     {
       "resourceType": {
+        "id": "project",
+        "displayName": "Project"
+      },
+      "capabilities": [
+        "CAPABILITY_SYNC",
+        "CAPABILITY_PROVISION"
+      ],
+      "permissions": {}
+    },
+    {
+      "resourceType": {
         "id": "service-account",
         "displayName": "Service Account",
         "traits": [

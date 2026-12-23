@@ -2,7 +2,7 @@
 
 # `baton-temporalcloud` [![Go Reference](https://pkg.go.dev/badge/github.com/conductorone/baton-temporalcloud.svg)](https://pkg.go.dev/github.com/conductorone/baton-temporalcloud) ![ci](https://github.com/conductorone/baton-temporalcloud/actions/workflows/ci.yaml/badge.svg) ![verify](https://github.com/conductorone/baton-temporalcloud/actions/workflows/verify.yaml/badge.svg)
 
-`baton-temporalcloud` is a connector for [Temporal Cloud](https://temporal.io/cloud) built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Temporal Cloud API to sync data about namespace permissions, account roles, and users.
+`baton-temporalcloud` is a connector for [Temporal Cloud](https://temporal.io/cloud) built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Temporal Cloud API to sync data about project roles, namespace permissions, account roles, and users.
 
 Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
@@ -35,6 +35,7 @@ baton resources
 # Data Model
 
 `baton-temporalcloud` will pull down information about the following Temporal Cloud resources:
+- Projects
 - Namespaces
 - Users
 - Account Roles
